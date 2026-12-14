@@ -109,9 +109,22 @@ class listener implements EventSubscriberInterface
 		$event['permissions'] = $permissions;
 	}
 
+	/** @var \mundophpbb\forumportal\service\revolution_appearance|null */
+	protected $appearance;
+
+	public function set_appearance(\mundophpbb\forumportal\service\revolution_appearance $appearance)
+	{
+		$this->appearance = $appearance;
+	}
+
 	public function handle_page_header($event)
 	{
 		$this->add_page_header_link();
+		if ($this->appearance !== null)
+		{
+			// The Portal nav button is on every page, so the palette CSS is needed outside the portal too.
+			$this->template->assign_var('FORUMPORTAL_REVOLUTION_CSS', $this->appearance->stylesheet($this->user->style['style_path'] ?? '', (array) $this->user->style));
+		}
 		$this->redirect_index_to_portal();
 	}
 

@@ -507,7 +507,7 @@ class main
 			'S_FORUMPORTAL_META_DESCRIPTION'  => ($meta_description !== ''),
 			'S_HAS_FIXED_HEADLINE'           => $use_fixed_hero,
 			'S_FORUMPORTAL_PAGE'             => true,
-			'FORUMPORTAL_REVOLUTION_CSS'     => $this->appearance->stylesheet($this->user->style['style_path'] ?? ''),
+			'FORUMPORTAL_REVOLUTION_CSS'     => $this->appearance->stylesheet($this->user->style['style_path'] ?? '', (array) $this->user->style),
 			'S_FORUMPORTAL_NOINDEX_ROBOTS'   => ($noindex_paginated && $start > 0),
 		));
 
@@ -518,11 +518,8 @@ class main
 		 * @var string page_title The portal page title.
 		 * @since 1.2.15
 		 */
-		$event = new \phpbb\event\data(array(
-			'page_title' => $page_title,
-		));
-		$this->dispatcher->dispatch('mundophpbb.forumportal.controller_before_render', $event);
-		$page_title = $event['page_title'];
+		$vars = array('page_title');
+		extract($this->dispatcher->trigger_event('mundophpbb.forumportal.controller_before_render', compact($vars)));
 
 		return $this->helper->render('portal_body.html', $page_title);
 	}

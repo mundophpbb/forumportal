@@ -19,6 +19,7 @@ services:
         class: mundophpbb\forumportal\service\revolution_appearance
         calls:
             - [set_settings, ['@?mundophpbb.revolutionappearance.settings']]
+            - [set_se_settings, ['@?mundophpbb.seappearance.settings']]
 
     mundophpbb.forumportal.listener:
         class: mundophpbb\forumportal\event\listener
@@ -33,5 +34,7 @@ services:
             - '%core.root_path%'
             - '%core.php_ext%'
             - '%core.table_prefix%'
+        calls:
+            - [set_appearance, ['@mundophpbb.forumportal.revolution_appearance']]
         tags:
             - { name: event.listener }
